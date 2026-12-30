@@ -40,10 +40,18 @@ Eén bestand per maand, `data/JJJJ-MM.json`:
 - Een lopende borstvoeding heeft `end: null`, `running: "L"|"R"|null` en `runSince`; de app telt de tijd zelf bij. Een lopend dutje heeft `end: null`.
 - `l` en `r` zijn seconden per borst. `lastSide` bepaalt met welke borst de volgende voeding start.
 
-Elke wijziging is een commit in de data-repo, dus de geschiedenis is altijd terug te vinden. De app ververst om de 30 seconden en bij het openen van het scherm; twee telefoons die tegelijk schrijven worden samengevoegd (de API weigert een verouderde versie, de app leest opnieuw en probeert opnieuw).
+Elke wijziging is een commit in de data-repo, dus de geschiedenis is altijd terug te vinden. De app ververst om de 30 seconden en bij het openen van het scherm, leest alle maandbestanden en haalt enkel gewijzigde opnieuw op; de laatste stand wordt op het toestel bewaard zodat de app meteen opent; twee telefoons die tegelijk schrijven worden samengevoegd (de API weigert een verouderde versie, de app leest opnieuw en probeert opnieuw).
 
 ## Gastversie voor vrienden
 
 `gast/index.html` is dezelfde app met een neutrale naam en icoon (gemaakt door `python3 tools/build_gast.py`; opnieuw draaien na elke wijziging aan `index.html`). Ze schrijft naar een **aparte privé-repo** met een **apart token**, in een map per baby: `babies/<babynaam>/data/JJJJ-MM.json` en `babies/<babynaam>/settings.json`.
 
 De beheerder maakt op `…/baby-logboek/gast/` onder "Beheerder: deellink maken" een link waarin repo en token zitten. Wie de link opent, vult enkel de babynaam en zijn eigen naam in. Het token van de gasten-repo geeft geen toegang tot `baby-logboek-data`.
+
+## Opmaak
+
+Zelfde bouwstenen als de cockpit: lettertype Schibsted Grotesk, kaarten zonder randen, één groot cijfer per kaart, een zwevende menupil onderaan, subtabs en ingeklapte details.
+
+- Kleur zegt waar het over gaat: terracotta voeding, geel pamper, blauw nacht, slaap, fles en bad, groen aan de beurt of gedaan, aubergine keuze en actie. Tekst staat altijd in tekstkleur, nooit in een themakleur op een lichte tint.
+- Kleuren staan bovenaan de `<style>` in `index.html`, telkens drie keer: licht, donker via het toestel en donker via de instellingen.
+- In grafieken staan groen en terracotta nooit naast elkaar: die zijn voor kleurenblinden nauwelijks te onderscheiden.
